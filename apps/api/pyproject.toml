@@ -1,0 +1,19 @@
+[project]
+name = "api"
+version = "0.0.1"
+description = "API Server for Mock Bird"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "pika",
+    "pymongo",
+    "motor",
+    "beanie",
+    "pyjwt",
+    "passlib",
+    "argon2-cffi",
+    "messaging"
+]
+
+[tool.uv.sources]
+messaging = { workspace = true }
