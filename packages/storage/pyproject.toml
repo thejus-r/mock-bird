@@ -1,0 +1,8 @@
+[project]
+name = "storage"
+version = "0.0.1"
+description = "Shared storage utilities"
+requires-python = ">=3.12"
+dependencies = [
+    "minio",
+]
