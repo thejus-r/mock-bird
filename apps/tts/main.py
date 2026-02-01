@@ -1,0 +1,47 @@
+import asyncio
+import logging
+import signal
+
+from messaging.events import TTSRequestEvent
+from messaging.mq import AsyncMQ, RabbitMQSettings
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("worker")
+
+
+async def handle_user_created(event: TTSRequestEvent):
+    logger.info(f"👷 WORKER: Processing new user {event.text_input}")
+
+
+async def main():
+    mq = AsyncMQ(RabbitMQSettings())
+
+    loop = asyncio.get_running_loop()
+    stop_event = asyncio.Event()
+
+    def stop():
+        logger.info("🛑 Stopping worker...")
+        stop_event.set()
+
+        # Register signal handlers for robust Docker shutdown
+
+    loop.add_signal_handler(signal.SIGINT, stop)
+    loop.add_signal_handler(signal.SIGTERM, stop)
+
+    try:
+        await mq.connect()
+
+        await mq.subscribe(
+            queue_name="tts_request", handler=handle_user_created, model=TTSRequestEvent
+        )
+        logger.info("👀 Listening for messages... (Press Ctrl+C to stop)")
+        await stop_event.wait()
+    except Exception as e:
+        logger.error(f"Worker failed: {e}")
+    finally:
+        await mq.close()
+        logger.info("👋 Worker shutdown complete")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

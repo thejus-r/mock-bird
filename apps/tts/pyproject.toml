@@ -1,0 +1,11 @@
+[project]
+name = "tts"
+version = "0.0.1"
+description = "tts service with mlx"
+requires-python = ">=3.12"
+dependencies = [
+    "messaging"
+]
+
+[tool.uv.sources]
+messaging = { workspace = true }
