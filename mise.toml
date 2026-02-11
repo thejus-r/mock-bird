@@ -1,5 +1,7 @@
 [tools]
 python = "3.12"
+ruff = "latest"
+uv = "latest"
 
 [env]
 _.python.venv = ".venv"
