@@ -3,7 +3,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings
 
 cur_dir = Path(__file__).parent.parent
-model_path = cur_dir / "models" / "qwen3-tts"
+model_path = cur_dir / "models"
 
 
 class TTSModelSettings(BaseSettings):

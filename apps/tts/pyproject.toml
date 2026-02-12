@@ -5,9 +5,12 @@ description = "tts service with mlx"
 requires-python = ">=3.14"
 dependencies = [
     "messaging",
+    "storage",
     "mlx-audio>=0.3.1",
-    "huggingface_hub"
+    "huggingface_hub",
+    "soundfile"
 ]
 
 [tool.uv.sources]
 messaging = { workspace = true }
+storage = { workspace = true }
