@@ -34,6 +34,26 @@ services:
       - minio-volume:/data
     command: ["server", "--console-address", ":9001", "/data"]
 
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: mockbird-api
+    ports:
+      - "5001:5000"
+    environment:
+      - DB_URI=mongodb://root:example@mongo:27017
+      - DB_NAME=mockbird-db
+      - SECRET_KEY=supersecretkey
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      - mongo
+      - rabbitmq
+    volumes:
+      - ./apps/api:/app/apps/api
+    profiles:
+      - api
+
 volumes:
   mongodata:
   rabbitmq_data:

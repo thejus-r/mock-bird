@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from beanie import PydanticObjectId
 from fastapi import HTTPException, status
 from messaging.events import TTSRequestEvent, TTSResponseEvent
 from messaging.mq import AsyncMQ
@@ -15,7 +16,9 @@ class TTSService:
         self.QUEUE_REQUEST = "event_tts_request"
         self.QUEUE_RESPONSE = "event_tts_generated"
 
-    async def send_tts_request(self, payload: TTSRequestPayload, user_id: uuid.UUID):
+    async def send_tts_request(
+        self, payload: TTSRequestPayload, user_id: PydanticObjectId
+    ):
 
         user = await User.get(user_id)
 
