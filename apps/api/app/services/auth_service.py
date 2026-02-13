@@ -1,16 +1,15 @@
 from datetime import datetime, timedelta, timezone
 
-from fastapi import HTTPException, status
-from pymongo.errors import DuplicateKeyError
-
-from app.core.security import (
+from core.security import (
     create_access_token,
     create_refresh_token,
     get_password_hash,
     verify_password,
 )
-from app.models.sessions import Session
-from app.models.users import CreateUser, LoginUser, User
+from fastapi import HTTPException, status
+from models.sessions import Session
+from models.users import CreateUser, LoginUser, User
+from pymongo.errors import DuplicateKeyError
 
 
 class AuthService:

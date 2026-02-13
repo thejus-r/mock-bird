@@ -1,9 +1,8 @@
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
-
-from app.models.users import AuthResponse, CreateUser, LoginUser, UserResponse
-from app.services.auth_service import AuthService
+from models.users import AuthResponse, CreateUser, LoginUser, UserResponse
+from services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 auth_service = AuthService()

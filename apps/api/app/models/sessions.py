@@ -1,9 +1,8 @@
 from datetime import datetime, timezone
 
 from beanie import Document, Link
+from models.users import User
 from pydantic import Field
-
-from app.models.users import User
 
 
 class Session(Document):
